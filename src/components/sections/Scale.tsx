@@ -6,18 +6,18 @@ import { copy } from "@/content/copy";
 function GrowthGraphic() {
   const kbs = ["NUST", "UET", "+ more"];
   return (
-    <div className="reveal mt-12 rounded-card border border-border bg-white p-6 md:p-8">
+    <div className="reveal mt-12 rounded-card bg-white p-6 md:p-8">
       <div className="flex flex-col items-stretch gap-6 md:flex-row md:items-center md:justify-center md:gap-4">
         {/* Swappable knowledge bases */}
         <div className="flex-1 text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-            Knowledge base · swappable
+            Swappable knowledge base
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {kbs.map((k) => (
               <span
                 key={k}
-                className="rounded-pill border border-dashed border-border bg-surface px-3 py-1.5 text-sm font-medium text-fg"
+                className="rounded-pill bg-surface px-3 py-1.5 text-sm font-medium text-fg"
               >
                 {k}
               </span>
@@ -48,9 +48,30 @@ function GrowthGraphic() {
             aria-label="A rising stack: Counseling, Assessment, Prep"
           >
             <line x1="8" y1="72" x2="116" y2="72" stroke="#e1e7ee" strokeWidth="2" />
-            <rect x="18" y="48" width="22" height="24" rx="3" fill="#1B3A57" />
-            <rect x="49" y="32" width="22" height="40" rx="3" fill="#2A9D8F" />
+            {/* bars rise from the baseline, 30 ms apart, once the card reveals */}
             <rect
+              className="rise-bar"
+              x="18"
+              y="48"
+              width="22"
+              height="24"
+              rx="3"
+              fill="#1B3A57"
+              style={{ animationDelay: "120ms" }}
+            />
+            <rect
+              className="rise-bar"
+              x="49"
+              y="32"
+              width="22"
+              height="40"
+              rx="3"
+              fill="#2A9D8F"
+              style={{ animationDelay: "150ms" }}
+            />
+            <rect
+              className="rise-bar"
+              style={{ animationDelay: "180ms" }}
               x="80"
               y="14"
               width="22"
@@ -63,6 +84,8 @@ function GrowthGraphic() {
               strokeDasharray="3 3"
             />
             <polyline
+              className="draw-line"
+              pathLength={1}
               points="29,46 60,30 91,12"
               fill="none"
               stroke="#1B3A57"
@@ -83,7 +106,7 @@ function ArrowConnector() {
   return (
     <div
       aria-hidden="true"
-      className="flex items-center justify-center text-border"
+      className="flex items-center justify-center text-muted/45"
     >
       <span className="hidden md:inline text-2xl">→</span>
       <span className="md:hidden text-2xl">↓</span>
@@ -109,11 +132,14 @@ export function Scale() {
 
       <GrowthGraphic />
 
-      <div className="reveal mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        className="reveal mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        data-stagger
+      >
         {copy.scale.axes.map((axis) => (
           <div
             key={axis.label}
-            className="rounded-card border border-border bg-white p-5"
+            className="rounded-card bg-white p-5"
           >
             <IconTrendingUp className="size-5 text-accent" />
             <p className="mt-3 text-sm font-bold text-primary">{axis.label}</p>

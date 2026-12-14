@@ -172,17 +172,78 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Numbers pop in (blur + slight scale, no bounce) */
+  .num-pop {
+    display: inline-block;
+    animation: num-pop 420ms var(--ease-enter) both;
+  }
+
+  /* Bars grow to their value behind a mask, so rounded ends stay round */
+  .bar-grow {
+    animation: bar-grow 760ms var(--ease-enter) both;
+  }
+
+  /* Progress ring draws from empty to its value (--ring-from = circumference) */
+  .ring-draw {
+    animation: ring-draw 900ms var(--ease-enter) 200ms both;
+  }
+
   /* Mobile menu: drops in from the trigger */
   .menu-in {
     transform-origin: top right;
     animation: menu-in 200ms var(--ease-enter) both;
   }
+
+  /* SVG bars rising from the baseline, and a line drawing itself */
+  .reveal-in .rise-bar {
+    animation: rise-bar 760ms var(--ease-enter) both;
+  }
+  .reveal-in .draw-line {
+    stroke-dasharray: 1;
+    animation: draw-line 900ms var(--ease-enter) 260ms both;
+  }
 }
 
+@keyframes num-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(4px);
+  }
+}
+@keyframes bar-grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
 @keyframes menu-in {
   from {
     opacity: 0;
     transform: translateY(-6px) scale(0.97);
+  }
+}
+@keyframes rise-bar {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
