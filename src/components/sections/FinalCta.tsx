@@ -16,13 +16,15 @@ export function FinalCta() {
         <h2 id="final-cta-title" className="sr-only">
           Get started with Rehbar
         </h2>
-        <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+        {/* Students are the primary audience: their column is wider and its
+            headline leads. Spacing, not a rule, separates the two. */}
+        <div className="grid gap-12 md:grid-cols-[3fr_2fr] md:gap-16">
           {/* Student */}
-          <div className="flex flex-col items-start md:border-r md:border-white/15 md:pr-10">
+          <div className="flex flex-col items-start">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-highlight">
               For students
             </p>
-            <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-extrabold leading-tight tracking-tight">
+            <p className="mt-3 text-[clamp(1.75rem,4vw,2.6rem)] font-extrabold leading-[1.1] tracking-tight">
               {copy.finalCta.student.headline}
             </p>
             <div className="mt-6">
@@ -38,7 +40,7 @@ export function FinalCta() {
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-highlight">
               For investors & partners
             </p>
-            <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-extrabold leading-tight tracking-tight">
+            <p className="mt-3 text-[clamp(1.2rem,2.2vw,1.5rem)] font-bold leading-snug tracking-tight text-white/85">
               {copy.finalCta.investor.headline}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

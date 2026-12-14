@@ -20,7 +20,7 @@ export type ButtonProps = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill font-semibold leading-none transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-pill font-semibold leading-none transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-white shadow-sm hover:bg-[#23867a]",
@@ -29,9 +29,11 @@ const variants: Record<Variant, string> = {
   ghost: "text-primary hover:text-accent",
 };
 
+// A trailing arrow carries built-in whitespace and reads lighter than text,
+// so the side it sits on gets 4px less padding to look even (optical alignment).
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-base",
+  md: "h-11 px-5 text-sm has-[>svg:last-child]:pr-4",
+  lg: "h-12 px-7 text-base has-[>svg:last-child]:pr-6",
 };
 
 export function Button({

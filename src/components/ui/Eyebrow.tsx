@@ -11,7 +11,8 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "text-xs font-semibold uppercase tracking-[0.12em] text-accent",
+        // -mr cancels the tracking after the last letter (optical centring)
+        "-mr-[0.12em] text-xs font-semibold uppercase tracking-[0.12em] text-accent",
         className,
       )}
     >
