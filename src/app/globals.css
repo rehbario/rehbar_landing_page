@@ -23,6 +23,10 @@
   --radius-card: 14px;
   --radius-pill: 999px;
 
+  /* Motion curves behind the ease-out / ease-in-out utilities */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
   /* One font family, wired to next/font (Inter) via --font-inter */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -30,6 +34,12 @@
 
 :root {
   --maxw: 1120px; /* content container width */
+
+  /* Motion (design-rule.md): ease-out for entrances, ease-in-out for moves,
+     exits 20% shorter than entrances, 30 ms between list rows. */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger: 30ms;
 }
 
 html {
@@ -52,25 +62,57 @@ body {
   border-radius: 4px;
 }
 
-/* ── Scroll-reveal: zero-JS progressive enhancement ──
-   Default = final state (visible). Only browsers that support scroll-driven
-   animations AND allow motion get the fade/slide-up. Reduced-motion users and
-   unsupported browsers simply see the content. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
+/* ── Sticky header edge ──
+   The hairline only separates something once content scrolls under the
+   header, so it fades in over the first 48px of scroll. Browsers without
+   scroll timelines keep a static hairline. */
+.header-edge {
+  box-shadow: 0 1px 0 var(--color-border);
+}
+@supports (animation-timeline: scroll()) {
+  .header-edge {
+    animation: header-edge linear both;
+    animation-timeline: scroll();
+    animation-range: 0 48px;
   }
 }
-@keyframes reveal-in {
+@keyframes header-edge {
+  from {
+    box-shadow: 0 1px 0 transparent;
+  }
   to {
-    opacity: 1;
-    transform: none;
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+}
+
+/* ── Reveal on scroll ──
+   Content is visible by default (no JS, reduced motion, already on screen).
+   <RevealObserver> marks .reveal blocks below the fold as pending, then swaps
+   in .reveal-in when they scroll into view: a one-shot ease-out entrance.
+   With [data-stagger] the children enter instead, one row every 30 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending:not([data-stagger]),
+  .reveal-pending[data-stagger] > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .reveal-in:not([data-stagger]),
+  .reveal-in[data-stagger] > * {
+    animation: rise-in 560ms var(--ease-enter) both;
+  }
+  .reveal-in[data-stagger] > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+  .reveal-in[data-stagger] > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .reveal-in[data-stagger] > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+  .reveal-in[data-stagger] > :nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+  .reveal-in[data-stagger] > :nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+  .reveal-in[data-stagger] > :nth-child(7) { animation-delay: calc(var(--stagger) * 6); }
+  .reveal-in[data-stagger] > :nth-child(8) { animation-delay: calc(var(--stagger) * 7); }
+  .reveal-in[data-stagger] > :nth-child(n + 9) { animation-delay: calc(var(--stagger) * 8); }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 
@@ -100,36 +142,287 @@ body {
   }
 }
 
-/* ── Journey demo stage transition + celebration ── */
+/* ── Entrances shared by components ── */
 @keyframes stage-in {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
+/* Stage swaps in the journey demo, and text that changes with it */
 .stage-in {
-  animation: stage-in 0.35s ease both;
+  animation: stage-in 300ms var(--ease-enter) both;
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(0.4);
+@keyframes fade-in {
+  from {
     opacity: 0;
   }
-  60% {
-    transform: scale(1.15);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
   }
 }
-.pop {
-  animation: pop 0.45s ease both;
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Skeleton gives way to content */
+  .content-in {
+    animation: fade-in 360ms var(--ease-enter) both;
+  }
+
+  /* Numbers pop in (blur + slight scale, no bounce) */
+  .num-pop {
+    display: inline-block;
+    animation: num-pop 420ms var(--ease-enter) both;
+  }
+
+  /* Bars grow to their value behind a mask, so rounded ends stay round */
+  .bar-grow {
+    animation: bar-grow 760ms var(--ease-enter) both;
+  }
+
+  /* Progress ring draws from empty to its value (--ring-from = circumference) */
+  .ring-draw {
+    animation: ring-draw 900ms var(--ease-enter) 200ms both;
+  }
+
+  /* A bar moving between two values (--bar-from = the previous width) */
+  .bar-move {
+    animation: bar-move 600ms var(--ease-move) both;
+  }
+
+  /* Mobile menu: drops in from the trigger */
+  .menu-in {
+    transform-origin: top right;
+    animation: menu-in 200ms var(--ease-enter) both;
+  }
+
+  /* SVG bars rising from the baseline, and a line drawing itself */
+  .reveal-in .rise-bar {
+    animation: rise-bar 760ms var(--ease-enter) both;
+  }
+  .reveal-in .draw-line {
+    stroke-dasharray: 1;
+    animation: draw-line 900ms var(--ease-enter) 260ms both;
+  }
+
+  /* Invalid fields shake once when the error appears */
+  .input[aria-invalid="true"] {
+    animation: shake 320ms var(--ease-enter);
+  }
+}
+
+@keyframes num-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+    filter: blur(4px);
+  }
+}
+@keyframes bar-grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-from);
+  }
+}
+@keyframes bar-move {
+  from {
+    width: var(--bar-from);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+@keyframes rise-bar {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ── Waitlist dialog ──
+   Bottom sheet on phones, centred popover from 0.95 scale on larger screens.
+   Exits run 20% shorter than entrances (240 → 192 ms, 200 → 160 ms).
+   Kept outside the reduced-motion query on purpose: the global reduce rule
+   collapses them to ~0 ms, and the dialog still unmounts on time. */
+.backdrop-in {
+  animation: fade-in 200ms var(--ease-enter) both;
+}
+.backdrop-out {
+  animation: fade-out 160ms var(--ease-enter) both;
+}
+.sheet-in {
+  animation: sheet-in 240ms var(--ease-enter) both;
+}
+.sheet-out {
+  animation: sheet-out 192ms var(--ease-enter) both;
+}
+@media (min-width: 640px) {
+  .sheet-in {
+    animation-name: popover-in;
+  }
+  .sheet-out {
+    animation-name: popover-out;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes popover-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* ── Success: check draws in, then one pulse confirms it ── */
+@media (prefers-reduced-motion: no-preference) {
+  .success-check {
+    animation:
+      success-in 300ms var(--ease-enter) both,
+      success-pulse 800ms var(--ease-enter) 260ms;
+  }
+  .success-check polyline {
+    stroke-dasharray: 24;
+    animation: check-draw 380ms var(--ease-enter) 180ms both;
+  }
+  /* Waitlist joined: a bigger pop with one small overshoot (a celebration,
+     not everyday UI). Confetti fires near its peak (WaitlistForm), then the
+     pulse rings out once the badge has landed. */
+  .success-pop {
+    animation:
+      success-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      success-pulse-lg 900ms var(--ease-enter) 380ms;
+  }
+  .success-pop polyline {
+    animation-delay: 260ms;
+  }
+  /* Details that settle in after their subject (delay set inline) */
+  .settle-in {
+    animation: stage-in 380ms var(--ease-enter) both;
+  }
+  /* SVG variant (score arc): a halo that settles in, then a ring that pulses out */
+  .halo-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: success-in 360ms var(--ease-enter) both;
+  }
+  .halo-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: halo-pulse 900ms var(--ease-enter) 200ms both;
+  }
+}
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes success-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(42 157 143 / 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgb(42 157 143 / 0);
+  }
+}
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes success-pulse-lg {
+  from {
+    box-shadow: 0 0 0 0 rgb(42 157 143 / 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgb(42 157 143 / 0);
+  }
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes halo-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* ── Icon crossfade with blur (menu ↔ close) ── */
+.icon-swap {
+  transition:
+    opacity 200ms var(--ease-enter),
+    transform 200ms var(--ease-enter),
+    filter 200ms var(--ease-enter);
+}
+.icon-swap[data-hidden="true"] {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  filter: blur(4px);
 }
 
 /* ── Form controls ── */
@@ -146,6 +439,9 @@ body {
 }
 .input::placeholder {
   color: #98a6b3;
+}
+.input[aria-invalid="true"] {
+  border-color: #dc2626;
 }
 .input:focus-visible {
   outline: 2px solid var(--color-accent);

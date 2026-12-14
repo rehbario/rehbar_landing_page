@@ -1,13 +1,24 @@
+import type { CSSProperties } from "react";
 import type { JourneyStage } from "./journey.config";
 import { student } from "./journey.config";
 import { IconCheck } from "@/components/ui/icons";
+import { CountUp } from "@/components/ui/CountUp";
+
+const SCALE_MAX = 170;
+const pct = (score: number) => Math.min(100, (score / SCALE_MAX) * 100);
 
 /**
  * Config-driven mock app screen per stage (§10.2). Rendered as lightweight UI
  * (no images) so it ships in the static HTML and costs nothing to load. Swap in
  * real screenshots later via the stage `screen` path + next/image.
  */
-function ScreenBody({ stage }: { stage: JourneyStage }) {
+function ScreenBody({
+  stage,
+  fromScore,
+}: {
+  stage: JourneyStage;
+  fromScore?: number;
+}) {
   switch (stage.id) {
     case "goal":
       return (
@@ -20,8 +31,8 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
               key={o}
               className={
                 o === "Engineer"
-                  ? "flex items-center justify-between rounded-lg border border-accent bg-accent-soft px-3 py-2 text-[11px] font-semibold text-primary"
-                  : "rounded-lg border border-border px-3 py-2 text-[11px] text-muted"
+                  ? "flex items-center justify-between rounded-lg bg-accent-soft px-3 py-2 text-[11px] font-semibold text-primary"
+                  : "rounded-lg bg-surface px-3 py-2 text-[11px] text-muted"
               }
             >
               {o}
@@ -34,14 +45,14 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
       return (
         <div className="space-y-2">
           <p className="text-[11px] font-semibold text-fg">Your shortlist</p>
-          <div className="flex items-center justify-between rounded-lg border border-accent bg-accent-soft px-3 py-2">
+          <div className="flex items-center justify-between rounded-lg bg-accent-soft px-3 py-2">
             <span className="text-[11px] font-bold text-primary">NUST</span>
-            <span className="text-[10px] text-muted">NET ≈ 140</span>
+            <span className="text-[10px] text-muted tabular-nums">NET ≈ 140</span>
           </div>
           {["GIKI", "UET"].map((u) => (
             <div
               key={u}
-              className="flex items-center justify-between rounded-lg border border-border px-3 py-2 text-[11px] text-muted"
+              className="flex items-center justify-between rounded-lg bg-surface px-3 py-2 text-[11px] text-muted"
             >
               <span>{u}</span>
               <span className="text-[10px]">shortlisted</span>
@@ -67,7 +78,7 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
     case "destination":
       return (
         <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-          <div className="grid size-12 place-items-center rounded-full bg-accent text-white">
+          <div className="success-check grid size-12 place-items-center rounded-full bg-accent text-white">
             <IconCheck className="size-6" />
           </div>
           <p className="text-[13px] font-extrabold text-primary">
@@ -89,29 +100,36 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
           <p
             className={
               crossed
-                ? "text-4xl font-extrabold text-accent"
-                : "text-4xl font-extrabold text-primary"
+                ? "num-pop text-4xl font-extrabold text-accent"
+                : "num-pop text-4xl font-extrabold text-primary"
             }
           >
-            {score}
+            <CountUp value={score} from={fromScore ?? score} />
           </p>
           <div className="mt-1 w-full">
-            <div className="flex justify-between text-[9px] text-muted">
+            <div className="flex justify-between text-[9px] text-muted tabular-nums">
               <span>0</span>
-              <span>{student.target} {student.targetScore}</span>
+              <span>
+                {student.target} {student.targetScore}
+              </span>
             </div>
             <div className="relative mt-1 h-2 rounded-pill bg-surface">
               <div
                 className={
                   crossed
-                    ? "h-full rounded-pill bg-accent"
-                    : "h-full rounded-pill bg-primary"
+                    ? "bar-move h-full rounded-pill bg-accent"
+                    : "bar-move h-full rounded-pill bg-primary"
                 }
-                style={{ width: `${Math.min(100, (score / 170) * 100)}%` }}
+                style={
+                  {
+                    width: `${pct(score)}%`,
+                    "--bar-from": `${pct(fromScore ?? 0)}%`,
+                  } as CSSProperties
+                }
               />
               <span
                 className="absolute top-0 h-2 w-0.5 bg-highlight"
-                style={{ left: `${(student.targetScore / 170) * 100}%` }}
+                style={{ left: `${pct(student.targetScore)}%` }}
               />
             </div>
           </div>
@@ -119,7 +137,7 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
             className={
               crossed
                 ? "mt-1 text-[10px] font-semibold text-accent"
-                : "mt-1 text-[10px] font-semibold text-highlight"
+                : "mt-1 text-[10px] font-semibold text-highlight tabular-nums"
             }
           >
             {crossed ? "Crosses the bar ✓" : `${gap} to go`}
@@ -130,7 +148,13 @@ function ScreenBody({ stage }: { stage: JourneyStage }) {
   }
 }
 
-export function MockScreen({ stage }: { stage: JourneyStage }) {
+export function MockScreen({
+  stage,
+  fromScore,
+}: {
+  stage: JourneyStage;
+  fromScore?: number;
+}) {
   return (
     <div className="flex h-full flex-col bg-gradient-to-b from-primary-soft to-white p-3.5">
       <div className="flex items-center justify-between text-[9px] text-muted">
@@ -138,11 +162,8 @@ export function MockScreen({ stage }: { stage: JourneyStage }) {
         <span>9:41</span>
       </div>
       <div className="mt-2 flex-1 rounded-xl bg-white p-3 shadow-sm">
-        <ScreenBody stage={stage} />
+        <ScreenBody stage={stage} fromScore={fromScore} />
       </div>
-      <p className="mt-2 text-center text-[10px] leading-snug text-muted">
-        {stage.note}
-      </p>
     </div>
   );
 }

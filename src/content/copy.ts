@@ -28,7 +28,8 @@ export const copy = {
   },
 
   hero: {
-    eyebrow: "Rehbar · رہبر — the guide who leads from the front",
+    // The header wordmark already says "Rehbar رہبر"; the eyebrow gives its meaning.
+    eyebrow: "The guide who leads from the front",
     headline: "You have the ability. We'll show you the way.",
     subhead:
       "Rehbar helps every student find the right university, see exactly where they stand, and reach it — for free.",
@@ -47,7 +48,6 @@ export const copy = {
     headline: "Watch a student go from lost to admitted.",
     subhead:
       "Pick a goal, find your universities, see where you stand — then watch the gap close, step by step.",
-    label: "An illustrative journey.",
     disclaimer: "Illustrative journey — not real student data.",
   },
 
@@ -98,7 +98,7 @@ export const copy = {
     storyLabel: "An illustrative student story",
     story: {
       name: "Ayesha",
-      detail: "Small town, southern Punjab · dreams of NUST",
+      detail: "Small town in southern Punjab, dreams of NUST",
       quote:
         "I didn't know what NUST really needed, or whether I even had a chance. Rehbar showed me exactly where I stood and the steps to close the gap. For the first time, the path felt real.",
     },

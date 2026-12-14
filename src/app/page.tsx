@@ -7,6 +7,7 @@ import { Moat } from "@/components/sections/Moat";
 import { Scale } from "@/components/sections/Scale";
 import { Impact } from "@/components/sections/Impact";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,7 @@ export default function HomePage() {
       <Scale />
       <Impact />
       <FinalCta />
+      <RevealObserver />
     </>
   );
 }

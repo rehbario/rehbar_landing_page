@@ -29,10 +29,13 @@ export function Moat() {
         </p>
       </div>
 
-      <ul className="reveal mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-3">
+      <ul
+        className="reveal mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-x-3 gap-y-3"
+        data-stagger
+      >
         {loop.map((step, i) => (
           <li key={step} className="flex items-center gap-3">
-            <span className="rounded-pill border border-border bg-white px-4 py-2 text-sm font-medium text-fg">
+            <span className="rounded-pill bg-surface px-4 py-2 text-sm font-medium text-fg">
               {step}
             </span>
             {i < loop.length - 1 && (

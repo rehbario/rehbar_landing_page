@@ -1,4 +1,5 @@
 import { journey, stages, student } from "./journey.config";
+import { cn } from "@/lib/cn";
 
 /**
  * SVG score arc (§10.2). Pure component (no hooks) → renders on the server for
@@ -55,12 +56,15 @@ export function ScoreArc({
   animate?: boolean;
   className?: string;
 }) {
-  const transition = animate ? "all 0.5s ease" : undefined;
+  // Ease-out entrances: the line draws on, points and scores rise into place.
+  const transition = animate
+    ? "stroke-dashoffset 520ms var(--ease-enter), opacity 400ms var(--ease-enter), transform 400ms var(--ease-enter)"
+    : undefined;
 
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
-      className={className}
+      className={cn("tabular-nums", className)}
       role="img"
       aria-label={scoreArcCaption}
       preserveAspectRatio="xMidYMid meet"
@@ -85,15 +89,17 @@ export function ScoreArc({
         strokeWidth="1.5"
         strokeDasharray="5 4"
       />
+      {/* Label sits at the open left end of the bar; the right end is where the
+          line crosses it and the final scores would collide with it. */}
       <text
-        x={W - PAD.r}
+        x={PAD.l}
         y={targetY - 6}
-        textAnchor="end"
+        textAnchor="start"
         fontSize="10"
         fontWeight="700"
         fill="#b9791f"
       >
-        {student.target} · {student.targetScore}
+        {student.target} {student.targetScore}
       </text>
 
       {/* segments */}
@@ -147,17 +153,35 @@ export function ScoreArc({
         return (
           <g
             key={`pt-${i}`}
-            style={{ transition, opacity: shown ? 1 : 0 }}
+            style={{
+              transition,
+              opacity: shown ? 1 : 0,
+              transform: shown || !animate ? undefined : "translateY(6px)",
+            }}
           >
             {p.celebrate && shown && (
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r="9"
-                fill="#E9A23B"
-                opacity="0.25"
-                className={animate ? "pop" : undefined}
-              />
+              <>
+                {/* settled halo + one pulse to confirm the goal was reached */}
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r="9"
+                  fill="#E9A23B"
+                  opacity="0.25"
+                  className={animate ? "halo-in" : undefined}
+                />
+                {animate && (
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r="9"
+                    fill="none"
+                    stroke="#E9A23B"
+                    strokeWidth="1.5"
+                    className="halo-pulse"
+                  />
+                )}
+              </>
             )}
             <circle
               cx={p.x}

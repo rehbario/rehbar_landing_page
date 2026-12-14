@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { copy } from "@/content/copy";
 import { Button } from "@/components/ui/Button";
 import { IconCheck } from "@/components/ui/icons";
+import { burstConfetti } from "@/lib/confetti";
 
 const w = copy.waitlist;
 
@@ -36,6 +37,23 @@ export function WaitlistForm({
   >("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
+
+  // Celebrate once on success: confetti bursts out of the check badge just as
+  // its pop reaches full size. The flag is set inside the timer, so React's
+  // dev double-run of effects still fires exactly one burst.
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const celebrated = useRef(false);
+  useEffect(() => {
+    if (status !== "success" || celebrated.current) return;
+    const id = window.setTimeout(() => {
+      const badge = badgeRef.current;
+      if (!badge) return;
+      celebrated.current = true;
+      const r = badge.getBoundingClientRect();
+      burstConfetti({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    }, 220);
+    return () => window.clearTimeout(id);
+  }, [status]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -84,11 +102,25 @@ export function WaitlistForm({
   if (status === "success") {
     return (
       <div className="flex flex-col items-center gap-3 py-8 text-center">
-        <div className="grid size-12 place-items-center rounded-full bg-accent text-white">
-          <IconCheck className="size-6" />
+        <div
+          ref={badgeRef}
+          className="success-check success-pop grid size-14 place-items-center rounded-full bg-accent text-white"
+        >
+          <IconCheck className="size-7" />
         </div>
-        <p className="text-lg font-bold text-primary">{w.successTitle}</p>
-        <p className="max-w-xs text-sm text-muted">{w.successBody}</p>
+        {/* details settle in after the badge, 60 ms apart */}
+        <p
+          className="settle-in text-lg font-bold text-primary"
+          style={{ animationDelay: "280ms" }}
+        >
+          {w.successTitle}
+        </p>
+        <p
+          className="settle-in max-w-xs text-sm text-muted"
+          style={{ animationDelay: "340ms" }}
+        >
+          {w.successBody}
+        </p>
       </div>
     );
   }

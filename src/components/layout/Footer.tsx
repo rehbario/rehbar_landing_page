@@ -19,7 +19,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-bg">
+    <footer className="bg-bg">
       <Container className="py-12">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
@@ -27,7 +27,9 @@ export function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {copy.footer.tagline}
             </p>
-            <ul className="mt-4 flex gap-2">
+            {/* -ml cancels the icon buttons' inset so the first glyph lines
+                up with the tagline above it */}
+            <ul className="-ml-2.5 mt-4 flex gap-1">
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -35,7 +37,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid size-9 place-items-center rounded-lg border border-border text-muted transition-colors hover:border-accent hover:text-accent"
+                    className="grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-accent"
                   >
                     <Icon className="size-[18px]" />
                   </a>
@@ -70,8 +72,10 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6 text-sm text-muted">
-          © {year} {copy.nav.brand} ·{" "}
+        <div className="mt-12 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted">
+          <span>
+            © {year} {copy.nav.brand}
+          </span>
           <a
             href={`mailto:${site.contactEmail}`}
             className="transition-colors hover:text-primary"

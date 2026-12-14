@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -6,16 +7,23 @@ import { IconArrowRight } from "@/components/ui/icons";
 import { copy } from "@/content/copy";
 import { WaitlistCta } from "@/components/waitlist/WaitlistCta";
 
+/** Readiness ring. Draws from empty to its value on load (.ring-draw). */
 function Ring({ value }: { value: number }) {
-  const r = 18;
+  const r = 17;
   const circumference = 2 * Math.PI * r;
   const offset = circumference - (value / 100) * circumference;
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r={r} fill="none" stroke="#e1e7ee" strokeWidth="5" />
+    <svg
+      width="44"
+      height="44"
+      viewBox="0 0 44 44"
+      className="shrink-0"
+      aria-hidden="true"
+    >
+      <circle cx="22" cy="22" r={r} fill="none" stroke="#e1e7ee" strokeWidth="5" />
       <circle
-        cx="24"
-        cy="24"
+        cx="22"
+        cy="22"
         r={r}
         fill="none"
         stroke="#2A9D8F"
@@ -23,25 +31,17 @@ function Ring({ value }: { value: number }) {
         strokeLinecap="round"
         strokeDasharray={circumference}
         strokeDashoffset={offset}
-        transform="rotate(-90 24 24)"
+        transform="rotate(-90 22 22)"
+        className="ring-draw"
+        style={{ "--ring-from": circumference } as CSSProperties}
       />
-      <text
-        x="24"
-        y="24"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontSize="11"
-        fontWeight="700"
-        fill="#1B3A57"
-      >
-        {value}
-      </text>
     </svg>
   );
 }
 
 /** Illustrative product preview rendered as UI (no image → no LCP/CLS cost). */
 function HeroDashboard() {
+  const readiness = 72;
   const subjects = [
     { label: "Maths", val: 62 },
     { label: "Physics", val: 78 },
@@ -62,31 +62,46 @@ function HeroDashboard() {
         </div>
         <div className="leading-tight">
           <div className="text-[11px] font-semibold text-fg">Ayesha</div>
-          <div className="text-[9px] text-muted">Target · NUST</div>
+          <div className="text-[9px] text-muted">Target: NUST</div>
         </div>
       </div>
 
       <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm">
-        <Ring value={72} />
+        <Ring value={readiness} />
         <div>
           <div className="text-[9px] uppercase tracking-wide text-muted">
             Readiness
           </div>
-          <div className="text-sm font-bold text-primary">On track</div>
+          <div className="mt-0.5 flex items-baseline gap-2">
+            <span
+              className="num-pop text-[26px] font-extrabold leading-none tracking-tight text-primary tabular-nums"
+              style={{ animationDelay: "450ms" }}
+            >
+              {readiness}
+              <span className="text-sm font-bold">%</span>
+            </span>
+            <span className="text-[10px] font-semibold text-accent">
+              On track
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="mt-3 space-y-2">
-        {subjects.map((s) => (
+        {subjects.map((s, i) => (
           <div key={s.label}>
             <div className="flex justify-between text-[10px]">
               <span className="text-fg">{s.label}</span>
-              <span className="text-muted">{s.val}%</span>
+              <span className="text-muted tabular-nums">{s.val}%</span>
             </div>
             <div className="mt-1 h-1.5 rounded-pill bg-surface">
+              {/* bars grow to their value, rows 30 ms apart */}
               <div
-                className="h-full rounded-pill bg-accent"
-                style={{ width: `${s.val}%` }}
+                className="bar-grow h-full rounded-pill bg-accent"
+                style={{
+                  width: `${s.val}%`,
+                  animationDelay: `${350 + i * 30}ms`,
+                }}
               />
             </div>
           </div>
@@ -95,8 +110,8 @@ function HeroDashboard() {
 
       <div className="mt-auto flex items-center justify-between rounded-xl bg-primary p-3 text-white">
         <div className="text-[10px] leading-tight">
-          <div className="font-semibold">Next · focused practice</div>
-          <div className="text-white/70">20 min · Maths</div>
+          <div className="font-semibold">Next: focused practice</div>
+          <div className="text-white/70">Maths, 20 min</div>
         </div>
         <div className="grid size-7 place-items-center rounded-full bg-accent">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
@@ -112,7 +127,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden border-b border-border"
+      className="relative overflow-hidden"
     >
       <div
         aria-hidden="true"

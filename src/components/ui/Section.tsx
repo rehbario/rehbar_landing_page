@@ -6,7 +6,7 @@ type SectionProps = {
   id?: string;
   /** id of the heading element, wired to aria-labelledby (§5 semantic HTML). */
   labelledBy?: string;
-  /** Muted surface background with hairline top/bottom borders. */
+  /** Muted surface background. The fill change separates it; no hairlines. */
   surface?: boolean;
   className?: string;
   containerClassName?: string;
@@ -27,7 +27,7 @@ export function Section({
       aria-labelledby={labelledBy}
       className={cn(
         "scroll-mt-24 py-20 md:py-28",
-        surface && "border-y border-border bg-surface",
+        surface && "bg-surface",
         className,
       )}
     >
