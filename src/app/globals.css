@@ -338,6 +338,21 @@ body {
     stroke-dasharray: 24;
     animation: check-draw 380ms var(--ease-enter) 180ms both;
   }
+  /* Waitlist joined: a bigger pop with one small overshoot (a celebration,
+     not everyday UI). Confetti fires near its peak (WaitlistForm), then the
+     pulse rings out once the badge has landed. */
+  .success-pop {
+    animation:
+      success-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      success-pulse-lg 900ms var(--ease-enter) 380ms;
+  }
+  .success-pop polyline {
+    animation-delay: 260ms;
+  }
+  /* Details that settle in after their subject (delay set inline) */
+  .settle-in {
+    animation: stage-in 380ms var(--ease-enter) both;
+  }
   /* SVG variant (score arc): a halo that settles in, then a ring that pulses out */
   .halo-in {
     transform-box: fill-box;
@@ -362,6 +377,20 @@ body {
   }
   to {
     box-shadow: 0 0 0 14px rgb(42 157 143 / 0);
+  }
+}
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes success-pulse-lg {
+  from {
+    box-shadow: 0 0 0 0 rgb(42 157 143 / 0.5);
+  }
+  to {
+    box-shadow: 0 0 0 22px rgb(42 157 143 / 0);
   }
 }
 @keyframes check-draw {
