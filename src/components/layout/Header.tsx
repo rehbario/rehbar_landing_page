@@ -11,7 +11,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur">
+    <header className="header-edge sticky top-0 z-50 bg-bg/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[var(--maxw)] items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Rehbar home" className="shrink-0">
           <BrandMark />
@@ -35,37 +35,39 @@ export function Header() {
           </WaitlistCta>
         </div>
 
+        {/* -mr-3 cancels the hit area's inset so the glyph lines up with the
+            content edge. Both icons stay mounted and crossfade with blur. */}
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-lg text-primary md:hidden"
+          className="-mr-3 grid size-11 place-items-center rounded-lg text-primary transition-transform active:scale-[0.97] md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? (
-            <IconClose className="size-6" />
-          ) : (
-            <IconMenu className="size-6" />
-          )}
+          <IconMenu
+            className="icon-swap col-start-1 row-start-1 size-6"
+            off={open}
+          />
+          <IconClose
+            className="icon-swap col-start-1 row-start-1 size-6"
+            off={!open}
+          />
         </button>
       </div>
 
       {open && (
-        <div
-          id="mobile-menu"
-          className="border-t border-border bg-bg md:hidden"
-        >
+        <div id="mobile-menu" className="menu-in bg-bg md:hidden">
           <nav
             aria-label="Mobile"
-            className="flex flex-col gap-1 px-5 py-4"
+            className="flex flex-col gap-1 px-5 pb-5 pt-2"
           >
             {copy.nav.links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-fg transition-colors hover:bg-surface"
+                className="-mx-3 rounded-lg px-3 py-3 text-base font-medium text-fg transition-colors hover:bg-surface"
               >
                 {l.label}
               </Link>

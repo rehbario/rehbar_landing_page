@@ -62,6 +62,29 @@ body {
   border-radius: 4px;
 }
 
+/* ── Sticky header edge ──
+   The hairline only separates something once content scrolls under the
+   header, so it fades in over the first 48px of scroll. Browsers without
+   scroll timelines keep a static hairline. */
+.header-edge {
+  box-shadow: 0 1px 0 var(--color-border);
+}
+@supports (animation-timeline: scroll()) {
+  .header-edge {
+    animation: header-edge linear both;
+    animation-timeline: scroll();
+    animation-range: 0 48px;
+  }
+}
+@keyframes header-edge {
+  from {
+    box-shadow: 0 1px 0 transparent;
+  }
+  to {
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+}
+
 /* ── Reveal on scroll ──
    Content is visible by default (no JS, reduced motion, already on screen).
    <RevealObserver> marks .reveal blocks below the fold as pending, then swaps
@@ -146,6 +169,34 @@ body {
 }
 .pop {
   animation: pop 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Mobile menu: drops in from the trigger */
+  .menu-in {
+    transform-origin: top right;
+    animation: menu-in 200ms var(--ease-enter) both;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+/* ── Icon crossfade with blur (menu ↔ close) ── */
+.icon-swap {
+  transition:
+    opacity 200ms var(--ease-enter),
+    transform 200ms var(--ease-enter),
+    filter 200ms var(--ease-enter);
+}
+.icon-swap[data-hidden="true"] {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  filter: blur(4px);
 }
 
 /* ── Form controls ── */

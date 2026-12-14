@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
 
-type IconProps = { className?: string };
+type IconProps = {
+  className?: string;
+  /** Swapped-out state for `.icon-swap` crossfades (sets data-hidden). */
+  off?: boolean;
+};
 
 function LineIcon({
   className,
+  off,
   children,
 }: IconProps & { children: ReactNode }) {
   return (
     <svg
+      data-hidden={off ? "true" : undefined}
       width="24"
       height="24"
       viewBox="0 0 24 24"
@@ -24,9 +30,9 @@ function LineIcon({
   );
 }
 
-export function IconMenu({ className }: IconProps) {
+export function IconMenu({ className, off }: IconProps) {
   return (
-    <LineIcon className={className}>
+    <LineIcon className={className} off={off}>
       <line x1="3" y1="6" x2="21" y2="6" />
       <line x1="3" y1="12" x2="21" y2="12" />
       <line x1="3" y1="18" x2="21" y2="18" />
@@ -34,9 +40,9 @@ export function IconMenu({ className }: IconProps) {
   );
 }
 
-export function IconClose({ className }: IconProps) {
+export function IconClose({ className, off }: IconProps) {
   return (
-    <LineIcon className={className}>
+    <LineIcon className={className} off={off}>
       <line x1="6" y1="6" x2="18" y2="18" />
       <line x1="18" y1="6" x2="6" y2="18" />
     </LineIcon>
