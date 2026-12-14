@@ -1,15 +1,13 @@
 import { Section } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { copy } from "@/content/copy";
 
 export function Impact() {
   return (
     <Section labelledBy="impact-title">
       <div className="reveal mx-auto max-w-3xl text-center">
-        <Eyebrow>The point</Eyebrow>
         <h2
           id="impact-title"
-          className="mt-3 text-[clamp(1.5rem,3.4vw,2.25rem)] font-extrabold leading-[1.2] tracking-tight text-primary"
+          className="text-[clamp(1.5rem,3.4vw,2.25rem)] font-extrabold leading-[1.2] tracking-tight text-primary"
         >
           {copy.impact.headline}
         </h2>
@@ -19,7 +17,7 @@ export function Impact() {
       </div>
 
       {/* Representative student story — clearly illustrative (§9.7). */}
-      <figure className="reveal mx-auto mt-12 max-w-2xl rounded-card border border-border bg-surface p-6 md:p-8">
+      <figure className="reveal mx-auto mt-12 max-w-2xl rounded-card bg-surface p-6 md:p-8">
         <figcaption className="mb-4 flex items-center gap-3">
           <span
             aria-hidden="true"

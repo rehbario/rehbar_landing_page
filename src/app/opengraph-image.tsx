@@ -21,24 +21,35 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <div
-            style={{
-              display: "flex",
-              width: "72px",
-              height: "72px",
-              borderRadius: "18px",
-              background: "rgba(255,255,255,0.16)",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "44px",
-              fontWeight: 800,
-            }}
-          >
-            R
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+            <div
+              style={{
+                display: "flex",
+                width: "72px",
+                height: "72px",
+                borderRadius: "18px",
+                background: "rgba(255,255,255,0.16)",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "44px",
+                fontWeight: 800,
+              }}
+            >
+              R
+            </div>
+            <div style={{ fontSize: "40px", fontWeight: 800, letterSpacing: "-1px" }}>
+              Rehbar
+            </div>
           </div>
-          <div style={{ fontSize: "40px", fontWeight: 800, letterSpacing: "-1px" }}>
-            Rehbar
+          <div style={{ fontSize: "28px", color: "rgba(255,255,255,0.7)" }}>
+            rehbar.io
           </div>
         </div>
 
@@ -65,7 +76,7 @@ export default function OpengraphImage() {
               }}
             />
             <div style={{ fontSize: "30px", color: "rgba(255,255,255,0.92)" }}>
-              Free AI guidance to the right university · rehbar.io
+              Free AI guidance to the right university
             </div>
           </div>
         </div>
