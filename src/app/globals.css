@@ -159,6 +159,11 @@ body {
     opacity: 0;
   }
 }
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   /* Skeleton gives way to content */
@@ -200,6 +205,11 @@ body {
   .reveal-in .draw-line {
     stroke-dasharray: 1;
     animation: draw-line 900ms var(--ease-enter) 260ms both;
+  }
+
+  /* Invalid fields shake once when the error appears */
+  .input[aria-invalid="true"] {
+    animation: shake 320ms var(--ease-enter);
   }
 }
 
@@ -248,6 +258,72 @@ body {
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ── Waitlist dialog ──
+   Bottom sheet on phones, centred popover from 0.95 scale on larger screens.
+   Exits run 20% shorter than entrances (240 → 192 ms, 200 → 160 ms).
+   Kept outside the reduced-motion query on purpose: the global reduce rule
+   collapses them to ~0 ms, and the dialog still unmounts on time. */
+.backdrop-in {
+  animation: fade-in 200ms var(--ease-enter) both;
+}
+.backdrop-out {
+  animation: fade-out 160ms var(--ease-enter) both;
+}
+.sheet-in {
+  animation: sheet-in 240ms var(--ease-enter) both;
+}
+.sheet-out {
+  animation: sheet-out 192ms var(--ease-enter) both;
+}
+@media (min-width: 640px) {
+  .sheet-in {
+    animation-name: popover-in;
+  }
+  .sheet-out {
+    animation-name: popover-out;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+@keyframes popover-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
   }
 }
 
@@ -334,6 +410,9 @@ body {
 }
 .input::placeholder {
   color: #98a6b3;
+}
+.input[aria-invalid="true"] {
+  border-color: #dc2626;
 }
 .input:focus-visible {
   outline: 2px solid var(--color-accent);

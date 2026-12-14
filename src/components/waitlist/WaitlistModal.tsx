@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { copy } from "@/content/copy";
 import { IconClose } from "@/components/ui/icons";
 import { WaitlistForm } from "./WaitlistForm";
+
+/** Exit length (ms): 20% shorter than the 240 ms entrance. Matches globals.css. */
+const EXIT_MS = 192;
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -18,6 +21,17 @@ export function WaitlistModal({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Stay mounted while the exit plays. `present` turns on with `open` during
+  // render, and off one exit-length after `open` goes false.
+  const [present, setPresent] = useState(open);
+  if (open && !present) setPresent(true);
+
+  useEffect(() => {
+    if (open || !present) return;
+    const id = window.setTimeout(() => setPresent(false), EXIT_MS);
+    return () => window.clearTimeout(id);
+  }, [open, present]);
 
   useEffect(() => {
     if (!open) return;
@@ -56,12 +70,21 @@ export function WaitlistModal({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!present) return null;
+  const closing = !open;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center">
+    <div
+      className={
+        "fixed inset-0 z-[100] flex items-end justify-center sm:items-center" +
+        (closing ? " pointer-events-none" : "")
+      }
+    >
       <div
-        className="absolute inset-0 bg-fg/50 backdrop-blur-sm"
+        className={
+          "absolute inset-0 bg-fg/50 backdrop-blur-sm " +
+          (closing ? "backdrop-out" : "backdrop-in")
+        }
         onClick={onClose}
         aria-hidden="true"
       />
@@ -71,7 +94,10 @@ export function WaitlistModal({
         aria-modal="true"
         aria-labelledby="waitlist-title"
         aria-describedby="waitlist-subhead"
-        className="stage-in relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-bg p-6 shadow-2xl sm:rounded-2xl sm:p-7"
+        className={
+          "relative z-10 max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-bg p-6 shadow-2xl sm:rounded-2xl sm:p-7 " +
+          (closing ? "sheet-out" : "sheet-in")
+        }
       >
         <button
           type="button"
