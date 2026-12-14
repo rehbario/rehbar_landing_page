@@ -18,7 +18,7 @@ export function Problem() {
         </p>
       </div>
       <div className="reveal mx-auto mt-10 max-w-2xl">
-        <p className="rounded-card border-l-4 border-highlight bg-highlight-soft px-5 py-4 text-base font-semibold text-fg">
+        <p className="rounded-card bg-highlight-soft px-6 py-5 text-center text-base font-semibold text-fg">
           {copy.problem.scaleLine}
         </p>
       </div>

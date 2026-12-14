@@ -22,13 +22,13 @@ export function HowItWorks() {
         </h2>
       </div>
 
-      <div className="reveal mt-12 grid gap-5 md:grid-cols-3">
+      <div className="reveal mt-12 grid gap-5 md:grid-cols-3" data-stagger>
         {copy.howItWorks.cards.map((card, i) => {
           const Icon = icons[i];
           return (
             <div
               key={card.label}
-              className="relative flex flex-col rounded-card border border-border bg-white p-6"
+              className="relative flex flex-col rounded-card bg-white p-6"
             >
               {card.badge && (
                 <span className="absolute right-4 top-4 rounded-pill bg-highlight-soft px-2.5 py-1 text-[11px] font-semibold text-highlight">

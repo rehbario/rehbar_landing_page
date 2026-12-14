@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { IconArrowRight, IconTrendingUp } from "@/components/ui/icons";
 import { copy } from "@/content/copy";
 import { site } from "@/lib/site";
@@ -73,11 +74,14 @@ export default function VisionPage() {
             {v.platform.intro}
           </p>
         </div>
-        <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-3">
+        <div
+          className="reveal mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-3"
+          data-stagger
+        >
           {v.platform.verticals.map((vert) => (
             <div
               key={vert.name}
-              className="relative rounded-card border border-border bg-white p-6"
+              className="relative rounded-card bg-surface p-6"
             >
               {"badge" in vert && (
                 <span className="absolute right-4 top-4 rounded-pill bg-highlight-soft px-2.5 py-1 text-[11px] font-semibold text-highlight">
@@ -121,13 +125,16 @@ export default function VisionPage() {
             {v.growth.intro}
           </p>
         </div>
-        <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
+        <div
+          className="reveal mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2"
+          data-stagger
+        >
           {v.growth.axes.map((axis) => (
             <div
               key={axis.label}
-              className="flex gap-4 rounded-card border border-border bg-white p-5"
+              className="flex gap-4 rounded-card bg-surface p-5"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-accent">
                 <IconTrendingUp className="size-5" />
               </span>
               <span>
@@ -186,6 +193,7 @@ export default function VisionPage() {
           </div>
         </Container>
       </section>
+      <RevealObserver />
     </>
   );
 }

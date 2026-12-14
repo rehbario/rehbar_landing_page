@@ -32,7 +32,7 @@ export function WaitlistSection() {
           </ul>
         </div>
 
-        <div className="rounded-card border border-border bg-white p-6 shadow-sm">
+        <div className="rounded-card bg-white p-6 shadow-sm">
           <WaitlistForm source="inline" />
         </div>
       </div>
