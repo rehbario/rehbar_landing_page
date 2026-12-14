@@ -154,24 +154,18 @@ body {
   animation: stage-in 300ms var(--ease-enter) both;
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(0.4);
+@keyframes fade-in {
+  from {
     opacity: 0;
   }
-  60% {
-    transform: scale(1.15);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.pop {
-  animation: pop 0.45s ease both;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Skeleton gives way to content */
+  .content-in {
+    animation: fade-in 360ms var(--ease-enter) both;
+  }
+
   /* Numbers pop in (blur + slight scale, no bounce) */
   .num-pop {
     display: inline-block;
@@ -186,6 +180,11 @@ body {
   /* Progress ring draws from empty to its value (--ring-from = circumference) */
   .ring-draw {
     animation: ring-draw 900ms var(--ease-enter) 200ms both;
+  }
+
+  /* A bar moving between two values (--bar-from = the previous width) */
+  .bar-move {
+    animation: bar-move 600ms var(--ease-move) both;
   }
 
   /* Mobile menu: drops in from the trigger */
@@ -224,6 +223,11 @@ body {
     stroke-dashoffset: var(--ring-from);
   }
 }
+@keyframes bar-move {
+  from {
+    width: var(--bar-from);
+  }
+}
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -244,6 +248,62 @@ body {
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* ── Success: check draws in, then one pulse confirms it ── */
+@media (prefers-reduced-motion: no-preference) {
+  .success-check {
+    animation:
+      success-in 300ms var(--ease-enter) both,
+      success-pulse 800ms var(--ease-enter) 260ms;
+  }
+  .success-check polyline {
+    stroke-dasharray: 24;
+    animation: check-draw 380ms var(--ease-enter) 180ms both;
+  }
+  /* SVG variant (score arc): a halo that settles in, then a ring that pulses out */
+  .halo-in {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: success-in 360ms var(--ease-enter) both;
+  }
+  .halo-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: halo-pulse 900ms var(--ease-enter) 200ms both;
+  }
+}
+@keyframes success-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes success-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(42 157 143 / 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgb(42 157 143 / 0);
+  }
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes halo-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
   }
 }
 

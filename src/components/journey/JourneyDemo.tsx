@@ -24,14 +24,11 @@ export function JourneyDemo() {
         <p className="mt-4 text-lg leading-relaxed text-muted">
           {copy.journey.subhead}
         </p>
-        <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-muted">
-          {copy.journey.label}
-        </p>
       </div>
 
       {/* Interactive island: code-split, scroll-triggered, skeleton until mount. */}
       <div className="reveal mx-auto mt-10 max-w-4xl">
-        <div className="relative rounded-card border border-border bg-surface p-5 md:p-8">
+        <div className="relative rounded-card bg-surface p-5 md:p-8">
           <span className="absolute right-4 top-4 z-10 rounded-pill bg-white px-2.5 py-1 text-[10px] font-semibold text-muted shadow-sm">
             {copy.journey.disclaimer}
           </span>
@@ -45,17 +42,16 @@ export function JourneyDemo() {
           The journey, step by step
         </h3>
         <div className="mt-4 grid gap-6 md:grid-cols-[1fr_320px] md:items-start">
-          <ol className="space-y-2">
+          <ol className="reveal space-y-3.5" data-stagger>
             {stages.map((s, i) => (
-              <li
-                key={s.id}
-                className="flex gap-3 rounded-lg border border-border bg-white px-3 py-2"
-              >
-                <span className="font-bold text-accent">{i + 1}</span>
-                <span className="flex-1 text-sm">
+              <li key={s.id} className="flex gap-3">
+                <span className="w-3 shrink-0 text-sm font-bold leading-5 text-accent tabular-nums">
+                  {i + 1}
+                </span>
+                <span className="flex-1 text-sm leading-5">
                   <span className="font-semibold text-primary">{s.label}</span>
                   {s.score !== null && (
-                    <span className="ml-2 text-xs font-semibold text-muted">
+                    <span className="ml-2 text-xs font-semibold text-muted tabular-nums">
                       score {s.score}
                     </span>
                   )}
@@ -64,7 +60,7 @@ export function JourneyDemo() {
               </li>
             ))}
           </ol>
-          <figure className="rounded-card border border-border bg-white p-3">
+          <figure className="rounded-card bg-surface p-3">
             <ScoreArc className="w-full" />
             <figcaption className="mt-2 text-center text-xs text-muted">
               {scoreArcCaption}
